@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-webgl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -87,15 +87,7 @@
 }
 </script>
 
-<script type="importmap">
-{ "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
-} }
-</script>
 <script defer src="/assets/js/site.js"></script>
-<!-- async: the 3D hero must never hold up site.js (menu, reveals, forms) -->
-<script type="module" async src="/assets/js/line3d.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
