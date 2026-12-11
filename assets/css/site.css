@@ -309,7 +309,7 @@ p { margin: 0; }
   opacity: 1; transition: opacity 1.2s ease;
 }
 .journey.gl-ready .line2d { opacity: 0; visibility: hidden; transition: opacity 1.2s ease, visibility 0s linear 1.2s; }
-.past-journey .line2d { opacity: 0.22; }
+.past-journey .line2d { opacity: 0; visibility: hidden; transition: opacity 0.6s ease, visibility 0s linear 0.6s; }
 .l2-glow {
   position: absolute; left: 0; top: 64px; width: 280px; height: 280px; margin: -140px 0 0 -140px;
   border-radius: 50%; background: radial-gradient(closest-side, rgba(168, 255, 0, 0.16), rgba(168, 255, 0, 0) 70%);
