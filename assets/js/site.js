@@ -449,6 +449,12 @@
       var data = {};
       new FormData(form).forEach(function (v, k) { data[k] = v; });
       data.kind = kind;
+      // the quote form also asks for a WhatsApp number; keep it in the details
+      // text so the lead API receives the same fields as before
+      if (kind === "quote" && data.whatsapp) {
+        data.details = "WhatsApp: " + data.whatsapp + (data.details ? "\n\n" + data.details : "");
+        delete data.whatsapp;
+      }
       var originalHTML = submitBtn.innerHTML;
       submitBtn.disabled = true;
       submitBtn.textContent = "Sending…";
@@ -461,7 +467,7 @@
       }).then(function (res) {
         if (!res.ok) throw new Error("request failed");
         form.reset();
-        status.textContent = kind === "early_access" ? "You're on the list — we'll be in touch within 48 hours." : "Got it — we'll follow up shortly to set up a call.";
+        status.textContent = kind === "early_access" ? "Thank you, you're on the list. We'll reply within 24 hours." : "Thank you. We'll message you on WhatsApp within 24 hours to fix a call time.";
         status.classList.add("ok");
       }).catch(function () {
         status.textContent = "Something went wrong. Please try again, or email hello@ashlyticss.com directly.";

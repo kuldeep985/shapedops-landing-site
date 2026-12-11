@@ -78,7 +78,7 @@
         { "@type": "Question", "name": "Do our clients need to install anything?", "acceptedAnswer": { "@type": "Answer", "text": "No. Updates reach them on WhatsApp, and their order tracking link opens in any browser — no app and no login." } },
         { "@type": "Question", "name": "Will documents carry our letterhead?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Your logo, company details and colours are set up once, and every quotation, agreement, invoice and receipt is generated with them." } },
         { "@type": "Question", "name": "Which WhatsApp and payment providers do you support?", "acceptedAnswer": { "@type": "Answer", "text": "Online payments run through Razorpay. For WhatsApp, we connect a WhatsApp Business provider during setup so updates go out automatically; without one, every account still gets click-to-chat, where the message is written for you and sent with one tap." } },
-        { "@type": "Question", "name": "How is ShapedOps priced?", "acceptedAnswer": { "@type": "Answer", "text": "As an implementation, not a per-seat subscription: a one-time implementation fee plus a monthly maintenance fee, scoped to your locations, team and modules. You get a written proposal within 2–3 business days of a discovery call." } },
+        { "@type": "Question", "name": "How is ShapedOps priced?", "acceptedAnswer": { "@type": "Answer", "text": "As an implementation, not a per-seat subscription: a one-time implementation fee plus a monthly maintenance fee, scoped to your locations, team and modules. You get a written proposal with a fixed price within 2–3 working days of a short call with us." } },
         { "@type": "Question", "name": "Do you work with businesses outside India?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. We are based in Ahmedabad, India, and work with manufacturing and trading businesses anywhere in the world — setup, training and support all happen online." } },
         { "@type": "Question", "name": "Can we take our data out?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Owners can export their data from settings at any time." } }
       ]
@@ -113,7 +113,7 @@
       <a href="#industries">Industries</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq" class="nav-hide-md">FAQ</a>
-      <a class="btn btn-sm" href="#access">Book a discovery call <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn btn-sm" href="#access" data-open-tab="quote">Ask for a free call <span class="arr" aria-hidden="true">→</span></a>
     </nav>
     <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
   </div>
@@ -125,7 +125,7 @@
   <a href="#industries">Industries</a>
   <a href="#pricing">Pricing</a>
   <a href="#faq">FAQ</a>
-  <a class="btn" href="#access">Book a discovery call <span class="arr" aria-hidden="true">→</span></a>
+  <a class="btn" href="#access" data-open-tab="quote">Ask for a free call <span class="arr" aria-hidden="true">→</span></a>
 </nav>
 
 <main id="main">
@@ -153,16 +153,16 @@
     <div class="wrap">
       <div class="hero-copy">
         <p class="kicker">Order-to-cash for manufacturers, foundries &amp; traders</p>
-        <h1 id="hero-title" class="split">Every order, enquiry to payment, on <span class="mark">one&nbsp;line.</span></h1>
+        <h1 id="hero-title" class="split">Know where every order stands, from enquiry to <span class="mark">payment.</span></h1>
         <p class="lede reveal d1">ShapedOps moves each order through your real stages (quote, PO, production, dispatch, invoice, payment) and sends the documents and WhatsApp updates at every step. Set up around how your business already runs.</p>
         <div class="hero-ctas reveal d2">
-          <a class="btn" href="#access">Book a discovery call <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn" href="#access" data-open-tab="quote">Ask for a free call <span class="arr" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="#today">Follow an order <span class="arr" aria-hidden="true">↓</span></a>
         </div>
         <div class="hero-meta reveal d3">
           <span>Built in Ahmedabad by Ashlyticss</span>
-          <span>Early access · small first cohort</span>
-          <span>Proposal in 2–3 business days</span>
+          <span>Now setting up new businesses</span>
+          <span>We reply within 24 hours</span>
         </div>
       </div>
     </div>
@@ -322,7 +322,7 @@
         </div>
         <p class="ch-note">Sample order and documents shown. All on your letterhead, filed against the order, downloadable by your client.</p>
         <div class="hero-ctas">
-          <a class="btn" href="#access">Book a discovery call <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn" href="#access" data-open-tab="quote">Ask for a free call <span class="arr" aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="#clients">See your client's side</a>
         </div>
       </article>
@@ -360,8 +360,8 @@
                   <div class="wa-chat">
                     <span class="wa-day">Today</span>
                     <div class="wa-msg">Hi Mehul, thank you for your order! We've received it and will be in touch shortly with next steps.<span class="t">09:12</span></div>
-                    <div class="wa-msg">Hi Mehul, quick update — your order/project status has moved to: In Production. Let us know if you have any questions!<span class="t">11:40</span></div>
-                    <div class="wa-msg">Hi Mehul, quick update — your order/project status has moved to: Invoiced. Let us know if you have any questions!<span class="t">16:05</span></div>
+                    <div class="wa-msg">Hi Mehul, quick update — your order has moved to: In Production. Let us know if you have any questions!<span class="t">11:40</span></div>
+                    <div class="wa-msg">Hi Mehul, quick update — your order has moved to: Invoiced. Let us know if you have any questions!<span class="t">16:05</span></div>
                     <div class="wa-msg">Track your order, download documents and pay online: <a>open order status</a><span class="t">16:06</span></div>
                   </div>
                   <div class="wa-input"><span></span><i></i></div>
@@ -560,8 +560,8 @@
     </div>
 
     <div class="steps4">
-      <div class="step4 reveal"><span class="n">01</span><h3>Discovery call</h3><p>We walk through how an order moves in your business today. The stages, the documents, and who does what.</p></div>
-      <div class="step4 reveal d1"><span class="n">02</span><h3>Proposal in 2–3 business days</h3><p>A written scope and a fixed quote, based on your locations, your team and the modules you need.</p></div>
+      <div class="step4 reveal"><span class="n">01</span><h3>A short call</h3><p>We talk through how an order moves in your business today. The stages, the documents, and who does what.</p></div>
+      <div class="step4 reveal d1"><span class="n">02</span><h3>Written proposal in 2–3 working days</h3><p>A written scope and a fixed quote, based on your locations, your team and the modules you need.</p></div>
       <div class="step4 reveal d2"><span class="n">03</span><h3>Setup around your process</h3><p>Stages, letterhead, WhatsApp and Razorpay connected, and your existing Excel data imported.</p></div>
       <div class="step4 reveal d3"><span class="n">04</span><h3>Go live</h3><p>Your team is walked through it, and maintenance keeps it running as you add people, locations and modules.</p></div>
     </div>
@@ -580,7 +580,7 @@
         <a class="btn" href="#access" data-open-tab="quote">Get a quote <span class="arr" aria-hidden="true">→</span></a>
       </div>
       <ul>
-        <li><span><b>Quoted after a discovery call</b>, written proposal in 2–3 business days</span></li>
+        <li><span><b>Fixed price after a short call</b>, written proposal in 2–3 working days</span></li>
         <li><span><b>Scoped to you</b>: locations, team size and the modules you need</span></li>
         <li><span><b>Add modules as you grow</b>: extra locations, partner tracking, WhatsApp automation</span></li>
         <li><span><b>Ongoing maintenance</b> and support in the monthly fee</span></li>
@@ -598,7 +598,7 @@
         <h2 id="who-title" class="split">Built by a small team in <span class="soft">Ahmedabad.</span></h2>
       </div>
       <div class="reveal">
-        <blockquote>ShapedOps is built and run by <em>Ashlyticss</em>, a data analytics studio in Ahmedabad. The people who build the product are the people who set it up with you, and during early access we read every application ourselves.</blockquote>
+        <blockquote>ShapedOps is built and run by <em>Ashlyticss</em>, a data analytics studio in Ahmedabad. The people who build the product are the people who set it up with you, and we read every enquiry ourselves.</blockquote>
         <div class="order-facts" style="grid-template-columns:1fr 1fr;margin-top:36px;font-size:14px">
           <div><span>Company</span><b>Ashlyticss</b></div>
           <div><span>Founder</span><b>Kuldeep Thakkar</b></div>
@@ -625,7 +625,7 @@
       <details><summary>Do our clients need to install anything?<span class="pm" aria-hidden="true"></span></summary><div class="ans">No. Updates reach them on WhatsApp, and their order tracking link opens in any browser, no app and no login.</div></details>
       <details><summary>Will documents carry our letterhead?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Yes. Your logo, company details and colours are set up once, and every quotation, agreement, invoice and receipt is generated with them.</div></details>
       <details><summary>Which WhatsApp and payment providers do you support?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Online payments run through Razorpay. For WhatsApp, we connect a WhatsApp Business provider during setup so updates go out automatically; without one, every account still gets click-to-chat, where the message is written for you and sent with one tap.</div></details>
-      <details><summary>How is ShapedOps priced?<span class="pm" aria-hidden="true"></span></summary><div class="ans">As an implementation, not a per-seat subscription: a one-time implementation fee plus a monthly maintenance fee, scoped to your locations, team and modules. You get a written proposal within 2–3 business days of a discovery call.</div></details>
+      <details><summary>How is ShapedOps priced?<span class="pm" aria-hidden="true"></span></summary><div class="ans">As an implementation, not a per-seat subscription: a one-time implementation fee plus a monthly maintenance fee, scoped to your locations, team and modules. You get a written proposal with a fixed price within 2–3 working days of a short call with us.</div></details>
       <details><summary>Do you work with businesses outside India?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Yes. We're based in Ahmedabad, India, and work with manufacturing and trading businesses anywhere in the world: setup, training and support all happen online.</div></details>
       <details><summary>Can we take our data out?<span class="pm" aria-hidden="true"></span></summary><div class="ans">Yes. Owners can export their data from settings at any time.</div></details>
     </div>
@@ -639,7 +639,7 @@
     <div class="cta-grid">
       <div>
         <h2 id="cta-title" class="split">Tell us how your orders <span class="mark">run today.</span></h2>
-        <p class="lede reveal" style="margin-top:22px">Apply for early access or ask for a quote. We read every application ourselves and reply within 48 hours with next steps.</p>
+        <p class="lede reveal" style="margin-top:22px">Ask for a call, or message us on WhatsApp. We read every enquiry ourselves and reply within 24 hours.</p>
         <div class="cta-side reveal d1">
           <a href="https://wa.me/919099867128" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span><span>+91 90998 67128</span></a>
           <a href="mailto:hello@ashlyticss.com"><span>Email</span><span>hello@ashlyticss.com</span></a>
@@ -649,35 +649,18 @@
 
       <div class="form-card reveal">
         <div class="form-tabs" role="tablist" aria-label="Enquiry type">
-          <button class="form-tab" role="tab" id="ftab-early" aria-controls="fpanel-early" aria-selected="true" data-tab="early">Early access</button>
-          <button class="form-tab" role="tab" id="ftab-quote" aria-controls="fpanel-quote" aria-selected="false" tabindex="-1" data-tab="quote">Get a quote</button>
+          <button class="form-tab" role="tab" id="ftab-quote" aria-controls="fpanel-quote" aria-selected="true" data-tab="quote">Ask for a call</button>
+          <button class="form-tab" role="tab" id="ftab-early" aria-controls="fpanel-early" aria-selected="false" tabindex="-1" data-tab="early">Join the next setup batch</button>
         </div>
 
-        <div class="form-panel" role="tabpanel" id="fpanel-early" aria-labelledby="ftab-early" data-panel="early">
-          <p class="form-intro">For manufacturing and trading businesses who want to be in the first cohort.</p>
-          <form id="early-access-form">
-            <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <div class="fgrid">
-              <div class="field"><label for="ea-name">Your name</label><input id="ea-name" type="text" name="name" autocomplete="name" required></div>
-              <div class="field"><label for="ea-biz">Business name</label><input id="ea-biz" type="text" name="businessName" autocomplete="organization" required></div>
-              <div class="field"><label for="ea-wa">WhatsApp number</label><input id="ea-wa" type="tel" name="whatsapp" autocomplete="tel" required></div>
-              <div class="field"><label for="ea-email">Email</label><input id="ea-email" type="email" name="email" autocomplete="email" required></div>
-              <div class="field full"><label for="ea-about">What does your business do?</label><textarea id="ea-about" name="about" placeholder="What you make or trade, and roughly how many orders a month"></textarea></div>
-            </div>
-            <div class="form-actions">
-              <button class="btn" type="submit">Request early access <span class="arr" aria-hidden="true">→</span></button>
-              <p class="form-status" role="status" aria-live="polite"></p>
-            </div>
-          </form>
-        </div>
-
-        <div class="form-panel" role="tabpanel" id="fpanel-quote" aria-labelledby="ftab-quote" data-panel="quote" hidden>
-          <p class="form-intro">Tell us what you need and we'll set up a discovery call.</p>
+        <div class="form-panel" role="tabpanel" id="fpanel-quote" aria-labelledby="ftab-quote" data-panel="quote">
+          <p class="form-intro">Tell us a little about your business. We'll message you within 24 hours to fix a call time that suits you.</p>
           <form id="quote-form">
             <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="fgrid">
               <div class="field"><label for="q-name">Your name</label><input id="q-name" type="text" name="name" autocomplete="name" required></div>
               <div class="field"><label for="q-biz">Business name</label><input id="q-biz" type="text" name="businessName" autocomplete="organization" required></div>
+              <div class="field"><label for="q-wa">WhatsApp number</label><input id="q-wa" type="tel" name="whatsapp" autocomplete="tel" required></div>
               <div class="field"><label for="q-email">Email</label><input id="q-email" type="email" name="email" autocomplete="email" required></div>
               <div class="field">
                 <label for="q-type">What you're looking for</label>
@@ -690,7 +673,25 @@
               <div class="field full"><label for="q-details">Tell us about it</label><textarea id="q-details" name="details" placeholder="How orders move today, how many people are involved, and any timeline you have in mind"></textarea></div>
             </div>
             <div class="form-actions">
-              <button class="btn" type="submit">Request a quote <span class="arr" aria-hidden="true">→</span></button>
+              <button class="btn" type="submit">Ask for a call <span class="arr" aria-hidden="true">→</span></button>
+              <p class="form-status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+
+        <div class="form-panel" role="tabpanel" id="fpanel-early" aria-labelledby="ftab-early" data-panel="early" hidden>
+          <p class="form-intro">We set up a few businesses at a time, so each one gets our full attention. Add your name and we'll tell you when your setup can start.</p>
+          <form id="early-access-form">
+            <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="fgrid">
+              <div class="field"><label for="ea-name">Your name</label><input id="ea-name" type="text" name="name" autocomplete="name" required></div>
+              <div class="field"><label for="ea-biz">Business name</label><input id="ea-biz" type="text" name="businessName" autocomplete="organization" required></div>
+              <div class="field"><label for="ea-wa">WhatsApp number</label><input id="ea-wa" type="tel" name="whatsapp" autocomplete="tel" required></div>
+              <div class="field"><label for="ea-email">Email</label><input id="ea-email" type="email" name="email" autocomplete="email" required></div>
+              <div class="field full"><label for="ea-about">What does your business do?</label><textarea id="ea-about" name="about" placeholder="What you make or trade, and roughly how many orders a month"></textarea></div>
+            </div>
+            <div class="form-actions">
+              <button class="btn" type="submit">Join the next batch <span class="arr" aria-hidden="true">→</span></button>
               <p class="form-status" role="status" aria-live="polite"></p>
             </div>
           </form>
@@ -731,8 +732,7 @@
       <div>
         <h4>Industries</h4>
         <ul>
-          <li><a href="/manufacturers">Manufacturers &amp; foundries</a></li>
-          <li><a href="/manufacturers">Machine shops &amp; fabricators</a></li>
+          <li><a href="/manufacturers">Manufacturers, foundries &amp; fabricators</a></li>
           <li><a href="/logistics">Logistics &amp; freight</a></li>
         </ul>
       </div>
@@ -752,5 +752,9 @@
     </div>
   </div>
 </footer>
+<div class="sticky-cta" role="complementary" aria-label="Quick contact">
+  <a class="btn btn-ghost btn-sm" href="https://wa.me/919099867128" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+  <a class="btn btn-sm" href="#access" data-open-tab="quote">Ask for a call</a>
+</div>
 </body>
 </html>

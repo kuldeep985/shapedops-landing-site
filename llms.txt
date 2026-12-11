@@ -25,11 +25,11 @@ Small and mid-size manufacturers, foundries, machine shops, fabricators, compone
 
 ## Pricing
 
-Priced as an implementation, not a per-seat subscription: a one-time implementation fee plus a monthly maintenance fee, scoped to the business's locations, team and modules. A written proposal and fixed quote follow within 2–3 business days of a discovery call. No self-serve pricing is published. ShapedOps is in early access with a small first cohort.
+Priced as an implementation, not a per-seat subscription: a one-time implementation fee plus a monthly maintenance fee, scoped to the business's locations, team and modules. Enquiries get a reply within 24 hours; a written proposal with a fixed price follows within 2–3 working days of a short call. No self-serve pricing is published. New businesses are set up a few at a time.
 
 ## Pages
 
-- [Homepage](https://www.shapedops.com/): how an order moves, documents, client portal, features, industries, pricing approach, FAQ, and the early-access and quote forms
+- [Homepage](https://www.shapedops.com/): how an order moves, documents, client portal, features, industries, pricing approach, FAQ, and the call request and setup-batch forms
 - [For manufacturers & foundries](https://www.shapedops.com/manufacturers): the manufacturing template stage by stage, the documents and custom fields, who it's for, and manufacturing-specific FAQ
 - [For logistics & freight](https://www.shapedops.com/logistics): the logistics template (booking requested to payment collected), what shippers see, and logistics FAQ
 - [WhatsApp order updates](https://www.shapedops.com/whatsapp-order-updates): the default message templates, automatic vs click-to-chat sending, and the tracking link
