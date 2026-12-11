@@ -44,7 +44,7 @@
       "email": "hello@ashlyticss.com",
       "telephone": "+91-90998-67128",
       "address": { "@type": "PostalAddress", "addressLocality": "Ahmedabad", "addressRegion": "Gujarat", "addressCountry": "IN" },
-      "sameAs": ["https://www.linkedin.com/company/ashlyticss/", "https://www.instagram.com/ashlytics.co", "https://clutch.co/profile/ashlyticss"]
+      "sameAs": ["https://www.linkedin.com/company/ashlyticss/", "https://www.instagram.com/ashlyticss/", "https://clutch.co/profile/ashlyticss"]
     },
     {
       "@type": "SoftwareApplication",
@@ -135,7 +135,16 @@
      on its own; scrolling then moves the camera station by station, following
      one order while each section explains that stage. -->
 <div class="journey" id="journey">
-  <div class="journey-stage" aria-hidden="true"><canvas class="journey-canvas"></canvas></div>
+  <div class="journey-stage" aria-hidden="true"><canvas class="journey-canvas"></canvas>
+    <!-- drawn order line: shown until the 3D line is ready, and in its place where WebGL is missing -->
+    <div class="line2d" data-st="-1">
+      <div class="l2-glow"></div>
+      <div class="l2-track"><div class="l2-fill"></div></div>
+      <ol class="l2-stations"><li class="l2-st" style="--i:0"><i></i><b>01</b><span>Enquiry</span></li><li class="l2-st" style="--i:1"><i></i><b>02</b><span>Quote</span><em class="l2-doc">Quotation PDF</em></li><li class="l2-st" style="--i:2"><i></i><b>03</b><span>PO</span><em class="l2-doc">Agreement PDF</em></li><li class="l2-st" style="--i:3"><i></i><b>04</b><span>Production</span></li><li class="l2-st" style="--i:4"><i></i><b>05</b><span>Dispatch</span></li><li class="l2-st" style="--i:5"><i></i><b>06</b><span>Invoiced</span><em class="l2-doc">Invoice PDF</em></li><li class="l2-st" style="--i:6"><i></i><b>07</b><span>Paid</span><em class="l2-doc">Receipt PDF</em></li></ol>
+      <div class="l2-order"><span class="l2-id">ORD-2041</span><span class="l2-stage">Enquiry</span></div>
+      <div class="l2-wa"><span class="l2-wa-from">WhatsApp · to your buyer</span><span class="l2-wa-text">Your order has moved to: <b>Enquiry</b></span></div>
+    </div>
+  </div>
 
   <nav class="journey-rail" aria-label="Stages of the order">
     <a href="#today" data-rail="1"><b>00</b><span>Today</span></a>
@@ -328,6 +337,13 @@
       </article>
     </div>
   </section>
+</div>
+
+<div class="marquee" aria-label="Who ShapedOps is for and what it does">
+  <div class="marquee-track">
+    <ul><li>Foundries &amp; castings</li><li>Machine shops</li><li>Fabricators</li><li>Component manufacturers</li><li>Traders &amp; exporters</li><li>Freight &amp; logistics</li><li>Quotations on your letterhead</li><li>WhatsApp updates at every stage</li><li>Payment reminders at 30, 60 and 90 days</li><li>A tracking link for every buyer</li></ul>
+    <ul aria-hidden="true"><li>Foundries &amp; castings</li><li>Machine shops</li><li>Fabricators</li><li>Component manufacturers</li><li>Traders &amp; exporters</li><li>Freight &amp; logistics</li><li>Quotations on your letterhead</li><li>WhatsApp updates at every stage</li><li>Payment reminders at 30, 60 and 90 days</li><li>A tracking link for every buyer</li></ul>
+  </div>
 </div>
 
 <!-- ===================================================== 02 CLIENTS -->
@@ -742,7 +758,7 @@
           <li><a href="https://wa.me/919099867128" target="_blank" rel="noopener noreferrer">WhatsApp +91 90998 67128</a></li>
           <li><a href="mailto:hello@ashlyticss.com">hello@ashlyticss.com</a></li>
           <li><a href="https://www.linkedin.com/company/ashlyticss/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-          <li><a href="https://www.instagram.com/ashlytics.co" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://www.instagram.com/ashlyticss/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
         </ul>
       </div>
     </div>

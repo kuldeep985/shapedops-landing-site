@@ -155,6 +155,64 @@
   // screen, and only shows while the chapters (not the hero) are on screen.
   // Past the journey the 3D line stays behind the page, dimmed (site.css).
   var journey = $("#journey");
+
+  // home — the drawn order line (site.css .line2d). It stands in for the 3D
+  // line until three.js is ready, and for good where WebGL is missing. In
+  // the hero it plays the order through every stage on a loop; in the
+  // chapters it holds the chapter's station.
+  var line2d = (function () {
+    var root = $(".line2d");
+    if (!root) return null;
+    var names = ["Enquiry", "Quote sent", "PO received", "In production", "QC & dispatch", "Invoiced", "Payment collected"];
+    var sts = $$(".l2-st", root), stage = $(".l2-stage", root), wa = $(".l2-wa", root), waStage = $(".l2-wa-text b", root);
+    var cur = null, timer = 0, mode = null;
+    function glUp() { return journey && journey.classList.contains("gl-ready"); }
+    function set(st, allDone, quiet) {
+      var key = st + (allDone ? "a" : "");
+      if (key === cur) return;
+      cur = key;
+      root.dataset.st = String(st);
+      root.style.setProperty("--p", String(Math.max(0, st) / 6));
+      sts.forEach(function (li, j) {
+        li.classList.toggle("done", j < st || (allDone && j <= st));
+        li.classList.toggle("cur", j === st && !allDone);
+      });
+      if (st >= 0) {
+        stage.textContent = allDone ? "Paid · closed" : names[st];
+        waStage.textContent = allDone ? "Payment received" : names[st];
+        if (!quiet && !reduce) {
+          wa.classList.remove("pop");
+          requestAnimationFrame(function () { requestAnimationFrame(function () { wa.classList.add("pop"); }); });
+        }
+      }
+    }
+    function loop() {
+      clearTimeout(timer);
+      if (mode !== "loop" || glUp()) return;
+      if (document.hidden) { timer = setTimeout(loop, 1000); return; }
+      var n = cur === null ? -1 : parseInt(cur, 10);
+      if (/a$/.test(cur || "")) n = 7;
+      if (n >= 7) { set(-1, false, true); timer = setTimeout(loop, 700); return; }
+      if (n === 6) { set(6, true); timer = setTimeout(loop, 2600); return; }
+      set(n + 1);
+      timer = setTimeout(loop, 1700);
+    }
+    return {
+      show: function (ch) {
+        if (glUp()) { clearTimeout(timer); mode = null; return; }
+        if (ch <= 0 && ch !== -2) {
+          if (reduce) { mode = "still"; set(6, true, true); return; }
+          if (mode !== "loop") { mode = "loop"; timer = setTimeout(loop, 900); }
+          return;
+        }
+        mode = "chapter"; clearTimeout(timer);
+        if (ch === 1) set(-1, false, true);
+        else if (ch >= 2 && ch <= 8) set(ch - 2);
+        else set(6, true, true);
+      }
+    };
+  })();
+
   if (journey) {
     var chapters = $$("[data-ch]", journey);
     var railLinks = $$("[data-rail]", journey);
@@ -170,6 +228,7 @@
         return 0;
       },
       apply: function (ch) {
+        if (line2d) line2d.show(ch);
         document.documentElement.classList.toggle("in-journey", ch >= 1);
         document.documentElement.classList.toggle("past-journey", ch === -2);
         railLinks.forEach(function (a) {
@@ -203,6 +262,27 @@
       }
     });
   }
+
+  // cards light up under the pointer (mouse only; one listener for all)
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches && !reduce) {
+    var spotEl = null, spotRect = null;
+    document.addEventListener("pointermove", function (e) {
+      var el = e.target.closest && e.target.closest(".spec, .step4");
+      if (!el) { spotEl = null; return; }
+      if (el !== spotEl) { spotEl = el; spotRect = el.getBoundingClientRect(); }
+      el.style.setProperty("--mx", (e.clientX - spotRect.left) + "px");
+      el.style.setProperty("--my", (e.clientY - spotRect.top) + "px");
+    }, { passive: true });
+    addEventListener("scroll", function () { spotEl = null; }, { passive: true });
+  }
+
+  // the band of industries only moves while it is on screen
+  $$(".marquee").forEach(function (m) {
+    if (!("IntersectionObserver" in window)) { m.classList.add("run"); return; }
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { m.classList.toggle("run", e.isIntersecting); });
+    }).observe(m);
+  });
 
   var ticking = false;
   function runScenes() {

@@ -184,6 +184,16 @@ p { margin: 0; }
 .btn:hover { background: var(--lime-2); }
 .btn:active { transform: translateY(3px); box-shadow: 0 0 0 var(--lime-deep); }
 .btn[disabled] { opacity: 0.6; cursor: progress; }
+/* a light sweep across the button on hover */
+.btn { overflow: hidden; isolation: isolate; }
+.btn::after {
+  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: -60%; width: 45%; pointer-events: none;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.45) 50%, rgba(255, 255, 255, 0) 100%);
+  transform: translateX(0) skewX(-18deg); opacity: 0;
+}
+.btn:not(.btn-ghost):hover::after { animation: btn-sweep 0.9s var(--ease-out); }
+@keyframes btn-sweep { 0% { opacity: 1; transform: translateX(0) skewX(-18deg); } 100% { opacity: 1; transform: translateX(380%) skewX(-18deg); } }
+@media (prefers-reduced-motion: reduce) { .btn:not(.btn-ghost):hover::after { animation: none; } }
 
 .btn-ghost {
   --bg: transparent; --fg: var(--text);
@@ -283,7 +293,109 @@ p { margin: 0; }
 }
 .journey-canvas.ready { opacity: 1; }
 .past-journey .journey-canvas.ready { opacity: 0.3; }
-.no-webgl .journey-stage { display: none; }
+.no-webgl .journey-canvas { display: none; }
+
+/* The drawn order line. It holds the 3D line's place while three.js loads,
+   and for good where WebGL is missing, so the space beside the copy and
+   between chapter cards is never an empty dark gap. One sample order
+   (ORD-2041) moves station to station; site.js sets data-st and --p. */
+.line2d {
+  --p: 0;
+  position: absolute; container-type: inline-size;
+  left: 58%; right: max(4vw, 40px); top: 50%;
+  height: 260px; margin-top: -100px;
+  opacity: 1; transition: opacity 1.2s ease;
+}
+.journey.gl-ready .line2d { opacity: 0; visibility: hidden; transition: opacity 1.2s ease, visibility 0s linear 1.2s; }
+.past-journey .line2d { opacity: 0.22; }
+.l2-glow {
+  position: absolute; left: 0; top: 64px; width: 280px; height: 280px; margin: -140px 0 0 -140px;
+  border-radius: 50%; background: radial-gradient(closest-side, rgba(168, 255, 0, 0.16), rgba(168, 255, 0, 0) 70%);
+  transform: translateX(calc(var(--p) * 100cqw)); transition: transform 0.9s var(--ease-out);
+}
+.l2-track { position: absolute; left: 0; right: 0; top: 63px; height: 2px; background: var(--line-2); }
+.l2-fill {
+  position: absolute; inset: 0; background: linear-gradient(90deg, var(--lime-deep), var(--lime));
+  transform-origin: 0 50%; transform: scaleX(var(--p)); transition: transform 0.9s var(--ease-out);
+  box-shadow: 0 0 14px rgba(168, 255, 0, 0.55);
+}
+.l2-stations { list-style: none; margin: 0; padding: 0; }
+.l2-st {
+  position: absolute; top: 56px; left: calc(var(--i) / 6 * 100%); width: 0;
+  display: flex; flex-direction: column; align-items: center;
+  font-family: var(--f-mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint);
+  transition: color 0.5s ease;
+}
+.l2-st i {
+  width: 16px; height: 16px; flex: none; border-radius: 50%;
+  background: var(--ink); border: 2px solid var(--line-2);
+  transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease, transform 0.5s var(--ease-out);
+}
+.l2-st b { margin-top: 14px; font-weight: 500; color: var(--muted); }
+.l2-st span { margin-top: 3px; white-space: nowrap; }
+.l2-st.done { color: var(--muted); }
+.l2-st.done i { background: var(--lime-deep); border-color: var(--lime); }
+.l2-st.cur { color: var(--lime); }
+.l2-st.cur b { color: var(--lime); }
+.l2-st.cur i { background: var(--lime); border-color: var(--lime); transform: scale(1.25); box-shadow: 0 0 0 6px rgba(168, 255, 0, 0.14), 0 0 22px rgba(168, 255, 0, 0.6); }
+/* the document each stage issues pops out under the station */
+.l2-doc {
+  position: absolute; top: 70px; white-space: nowrap; font-style: normal;
+  padding: 4px 8px; border-radius: 3px; background: var(--paper); color: var(--paper-ink);
+  font-size: 10px; letter-spacing: 0.05em; box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.8);
+  opacity: 0; transform: translateY(-8px) scale(0.9); transition: opacity 0.4s ease, transform 0.5s var(--ease-out);
+}
+.l2-st.done .l2-doc, .l2-st.cur .l2-doc { opacity: 1; transform: none; }
+.l2-st.cur .l2-doc { background: var(--lime); color: var(--lime-ink); }
+/* the order itself rides above the line */
+.l2-order {
+  position: absolute; left: 0; top: 0; width: 132px; margin-left: -66px;
+  display: flex; flex-direction: column; gap: 2px; padding: 9px 12px 10px;
+  background: var(--manila); color: var(--manila-ink); border-radius: 4px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 18px 30px -16px rgba(0, 0, 0, 0.9);
+  transform: translateX(calc(var(--p) * 100cqw)); transition: transform 0.9s var(--ease-out);
+}
+.l2-order::after { content: ""; position: absolute; left: 50%; bottom: -7px; width: 12px; height: 12px; margin-left: -6px; background: #e6dbbf; transform: rotate(45deg); border-radius: 0 0 2px 0; }
+.l2-id { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.08em; color: var(--manila-muted); }
+.l2-stage { font-family: var(--f-display); font-stretch: 86%; font-weight: 700; font-size: 15px; line-height: 1.15; white-space: nowrap; }
+/* the WhatsApp update the buyer gets when the stage changes */
+.l2-wa {
+  position: absolute; left: 0; top: 150px; width: 230px; margin-left: -115px;
+  display: flex; flex-direction: column; gap: 3px; padding: 9px 12px 10px;
+  background: var(--wa-out); color: #e9edef; border-radius: 10px 10px 10px 3px;
+  font-size: 12.5px; line-height: 1.35; box-shadow: 0 18px 34px -18px rgba(0, 0, 0, 0.9);
+  transform: translateX(clamp(0px, calc(var(--p) * 100cqw), calc(100cqw - 0px))); opacity: 0;
+  transition: transform 0.9s var(--ease-out);
+}
+.l2-wa-from { font-family: var(--f-mono); font-size: 9.5px; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(233, 237, 239, 0.62); }
+.l2-wa.pop { animation: l2-pop 3.2s var(--ease-out) both; }
+@keyframes l2-pop {
+  0% { opacity: 0; margin-top: 12px; }
+  12%, 78% { opacity: 1; margin-top: 0; }
+  100% { opacity: 0; margin-top: -6px; }
+}
+/* keep the order card and message inside the box at both ends */
+.line2d[data-st="0"] .l2-order, .line2d[data-st="0"] .l2-wa { margin-left: -24px; }
+.line2d[data-st="6"] .l2-order { margin-left: -108px; }
+.line2d[data-st="6"] .l2-wa { margin-left: -206px; }
+.line2d[data-st="0"] .l2-order::after { left: 24px; }
+.line2d[data-st="6"] .l2-order::after { left: 108px; }
+.line2d[data-st="-1"] .l2-order { opacity: 0.0; }
+@media (max-width: 1200px) {
+  .line2d { left: calc(468px + var(--gutter) * 2 + 48px); right: max(4vw, 32px); }
+  .l2-st span { display: none; }
+}
+@media (max-width: 900px) {
+  .line2d { left: 34px; right: 34px; top: calc(var(--header-h) + 64px); margin-top: 0; }
+  .l2-st span { display: none; }
+  .l2-wa { top: 140px; width: 200px; margin-left: -100px; }
+  .line2d[data-st="6"] .l2-wa { margin-left: -180px; }
+}
+@media (max-width: 900px) and (max-height: 700px) { .l2-wa { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .l2-glow, .l2-fill, .l2-order, .l2-wa { transition: none; }
+  .l2-wa.pop { animation: none; opacity: 1; }
+}
 
 /* ---------------------------------------------------------------- pages */
 /* The homepage reads as a stack of screens. On laptops and up every section
@@ -1156,4 +1268,41 @@ html:has(#journey) { scroll-padding-top: 0; }
   .sticky-cta .btn-ghost { --bg: #25d366; --fg: #0c0d0a; border-color: #25d366; }
   body { padding-bottom: 80px; }
   body.menu-open .sticky-cta { display: none; }
+}
+
+
+/* ------------------------------------------------------------ polish */
+
+/* cards light up where the pointer is (set by site.js, mouse only) */
+.spec, .step4 { position: relative; }
+.spec::after, .step4::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(168, 255, 0, 0.075), rgba(168, 255, 0, 0) 60%);
+  opacity: 0; transition: opacity 0.4s ease;
+}
+.spec:hover::after, .step4:hover::after { opacity: 1; }
+.spec { transition: border-color 0.35s ease, transform 0.45s var(--ease-out); }
+@media (hover: hover) { .spec:hover { border-color: rgba(168, 255, 0, 0.32); } }
+
+/* a slow band of who it's for, between the journey and the pages */
+.marquee {
+  position: relative; z-index: 1; overflow: hidden;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  background: rgba(12, 13, 10, 0.86);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track { display: flex; width: max-content; animation: marquee 60s linear infinite; animation-play-state: paused; }
+.marquee.run .marquee-track { animation-play-state: running; }
+.marquee ul { display: flex; list-style: none; margin: 0; padding: 0; }
+.marquee li {
+  display: flex; align-items: center; gap: 28px; padding: 20px 0 20px 28px; white-space: nowrap;
+  font-family: var(--f-mono); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+}
+.marquee li::after { content: ""; width: 7px; height: 7px; border-radius: 1px; background: var(--lime); opacity: 0.8; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; flex-wrap: wrap; width: auto; }
+  .marquee ul[aria-hidden] { display: none; }
+  .marquee ul { flex-wrap: wrap; justify-content: center; }
 }
