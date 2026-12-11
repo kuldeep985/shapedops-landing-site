@@ -382,6 +382,8 @@ p { margin: 0; }
 @media (max-width: 1200px) {
   .line2d { left: calc(468px + var(--gutter) * 2 + 48px); right: max(4vw, 32px); }
   .l2-st span { display: none; }
+  /* stations sit too close for every document to show: only the current one */
+  .l2-st.done .l2-doc { opacity: 0; transform: translateY(-8px) scale(0.9); }
 }
 @media (max-width: 900px) {
   /* sits in the open space above the chapter card (the top 54% of the screen) */
