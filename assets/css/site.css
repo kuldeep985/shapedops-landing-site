@@ -303,7 +303,7 @@ p { margin: 0; }
   --p: 0;
   position: absolute; container-type: inline-size;
   /* sits inside the page's content column, to the right of the headline */
-  left: calc(max(0px, (100% - var(--wrap)) / 2) + var(--gutter) + 690px);
+  left: calc(max(0px, (100% - var(--wrap)) / 2) + var(--gutter) + 730px);
   right: calc(max(0px, (100% - var(--wrap)) / 2) + var(--gutter) + 44px); top: 50%;
   height: 260px; margin-top: -100px;
   opacity: 1; transition: opacity 1.2s ease;
