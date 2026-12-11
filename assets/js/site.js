@@ -174,7 +174,7 @@
       root.dataset.st = String(st);
       root.style.setProperty("--p", String(Math.max(0, st) / 6));
       sts.forEach(function (li, j) {
-        li.classList.toggle("done", j < st || (allDone && j <= st));
+        li.classList.toggle("done", j < st || (!!allDone && j <= st));
         li.classList.toggle("cur", j === st && !allDone);
       });
       if (st >= 0) {
